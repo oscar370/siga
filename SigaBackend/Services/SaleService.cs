@@ -71,7 +71,8 @@ public class SaleService(SigaDbContext context) : ISaleService
 
         var availableLots = await _context.Lots
             .Where(l => l.ProductId == item.ProductId && l.AvailableQuantity > 0)
-            .OrderByDescending(l => l.EntryDate)
+            .OrderBy(l => l.EntryDate)
+            .ThenBy(l => l.Id)
             .ToListAsync();
 
         foreach (var lot in availableLots)
