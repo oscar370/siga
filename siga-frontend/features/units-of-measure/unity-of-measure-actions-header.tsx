@@ -30,7 +30,7 @@ export function UnityOfMeasureActionsHeader({
         getUnitsOfMeasureOptions({ query: initialQueryParams })
       );
       toast.success("Se ha eliminado la unidad de medida");
-      router.replace("/dashboard/categories");
+      router.replace("/dashboard/units-of-measure");
     },
     onError: () =>
       toast.error("Ocurrió un error al eliminar la unidad de medida"),

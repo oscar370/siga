@@ -27,7 +27,7 @@ export function ProductActionsHeader({ id }: ProductActionsHeaderProps) {
         getProductsOptions({ query: initialQueryParams })
       );
       toast.success("Se ha eliminado el producto");
-      router.replace("/dashboard/categories");
+      router.replace("/dashboard/products");
     },
     onError: () => toast.error("Ocurrió un error al eliminar el producto"),
   });
