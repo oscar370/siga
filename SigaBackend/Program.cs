@@ -29,11 +29,11 @@ builder.Services.AddIdentityApiEndpoints<User>()
     .AddEntityFrameworkStores<SigaDbContext>();
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.ExpireTimeSpan = TimeSpan.FromHours(8);
-    options.SlidingExpiration = true;
-    options.Cookie.HttpOnly = true;
-    options.Cookie.SameSite = SameSiteMode.Lax;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+  options.ExpireTimeSpan = TimeSpan.FromHours(8);
+  options.SlidingExpiration = true;
+  options.Cookie.HttpOnly = true;
+  options.Cookie.SameSite = SameSiteMode.Lax;
+  options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
 // CORS
@@ -41,13 +41,13 @@ var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("Policy", policy =>
-    {
-        policy.WithOrigins(allowedOrigins)
-              .AllowAnyHeader()
-              .AllowAnyMethod()
-              .AllowCredentials();
-    });
+  options.AddPolicy("Policy", policy =>
+  {
+    policy.WithOrigins(allowedOrigins)
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+  });
 });
 
 // Services
@@ -78,39 +78,39 @@ app.UseAuthorization();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/openapi/v1.json", "v1");
-    });
-    app.UseExceptionHandler(exceptionHandlerApp =>
-    {
-        exceptionHandlerApp.Run(async context =>
+  app.MapOpenApi();
+  app.UseSwaggerUI(options =>
+  {
+    options.SwaggerEndpoint("/openapi/v1.json", "v1");
+  });
+  app.UseExceptionHandler(exceptionHandlerApp =>
+  {
+    exceptionHandlerApp.Run(async context =>
+      {
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        context.Response.ContentType = "application/json";
+
+        await context.Response.WriteAsJsonAsync(new
         {
-            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-            context.Response.ContentType = "application/json";
+          Error = "An unexpected error occurred",
 
-            await context.Response.WriteAsJsonAsync(new
-            {
-                Error = "An unexpected error occurred",
-
-            });
         });
-    });
+      });
+  });
 }
 
 // Identity seed
 using (var scope = app.Services.CreateScope())
 {
-    var services = scope.ServiceProvider;
+  var services = scope.ServiceProvider;
 
-    var context = services.GetRequiredService<SigaDbContext>();
+  var context = services.GetRequiredService<SigaDbContext>();
 
-    await context.Database.MigrateAsync();
+  await context.Database.MigrateAsync();
 
-    await DbSeeder.SeedRolesAndAdminAsync(services);
+  await DbSeeder.SeedRolesAndAdminAsync(services);
 
-    await DbSeeder.SeedInventoryAsync(context);
+  await DbSeeder.SeedInventoryAsync(context);
 }
 
 app.UseHttpsRedirection();

@@ -7,5 +7,5 @@ export function ErrorContent() {
 
       <p className="text-center">Comunícate con el administrador del sistema</p>
     </section>
-  )
+  );
 }
