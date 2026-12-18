@@ -9,6 +9,9 @@ type LocalDateProps = {
   className?: string;
 };
 
+const LOCALE = "es-MX";
+const TIME_ZONE = "America/Mexico_City";
+
 const DEFAULT_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   month: "2-digit",
@@ -31,7 +34,10 @@ export function LocalDate({
       return { formatted: null, iso: null };
     }
     return {
-      formatted: new Intl.DateTimeFormat("default", options).format(parsed),
+      formatted: new Intl.DateTimeFormat(LOCALE, {
+        ...options,
+        timeZone: TIME_ZONE,
+      }).format(parsed),
       iso: parsed.toISOString(),
     };
   }, [date, options]);
