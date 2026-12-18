@@ -6,6 +6,8 @@
     BACKEND_URL = "http://localhost:5062";
   };
 
+  packages = [ pkgs.nixfmt ];
+
   languages = {
     # devenv.sh/languages/dotnet/
     dotnet = {
