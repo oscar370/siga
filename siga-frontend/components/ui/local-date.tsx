@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_LOCALE, APP_TIME_ZONE } from "@/lib/dates";
 import { useMemo } from "react";
 
 type LocalDateProps = {
@@ -8,9 +9,6 @@ type LocalDateProps = {
   fallback?: string;
   className?: string;
 };
-
-const LOCALE = "es-MX";
-const TIME_ZONE = "America/Mexico_City";
 
 const DEFAULT_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
@@ -34,9 +32,9 @@ export function LocalDate({
       return { formatted: null, iso: null };
     }
     return {
-      formatted: new Intl.DateTimeFormat(LOCALE, {
+      formatted: new Intl.DateTimeFormat(APP_LOCALE, {
         ...options,
-        timeZone: TIME_ZONE,
+        timeZone: APP_TIME_ZONE,
       }).format(parsed),
       iso: parsed.toISOString(),
     };
