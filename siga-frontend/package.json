@@ -46,7 +46,7 @@
     "eslint-config-next": "16.5.2",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
-    "prettier-plugin-tailwindcss": "^0.7.4",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }
