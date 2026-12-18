@@ -932,8 +932,8 @@ export const zProductExtendedDto = z.object({
       z.string().regex(/^-?(?:0|[1-9]\d*)$/),
     ])
     .optional(),
-  unityOfMeasure: zUnityOfMeasureBasicDto,
   category: zCategoryBasicDto,
+  unityOfMeasure: zUnityOfMeasureBasicDto,
   name: z.string().min(1).max(50),
   sku: z.string().min(1).max(50),
   description: z.string().max(200).nullish(),
