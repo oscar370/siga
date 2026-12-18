@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, config, ... }: {
   env = {
     SeedPasswords__Admin = "Admin123!";
     SeedPasswords__Auditor = "Auditor123!";
@@ -31,6 +31,20 @@
         CREATE USER postgres WITH SUPERUSER PASSWORD 'postgres';
         GRANT ALL PRIVILEGES ON DATABASE sigadb TO postgres;
       '';
+    };
+  };
+
+  processes = {
+    backend = {
+      exec = "dotnet watch --non-interactive";
+      cwd = "${config.devenv.root}/SigaBackend";
+      after = [ "devenv:processes:postgres" ];
+    };
+
+    frontend = {
+      ports.http.allocate = 3000;
+      exec = "pnpm dev --port ${toString config.processes.frontend.ports.http.value}";
+      cwd = "${config.devenv.root}/siga-frontend";
     };
   };
 }
