@@ -1,4 +1,14 @@
 { pkgs, ... }: {
+  # Development-only values; production sets its own environment variables.
+  env = {
+    # Backend: Identity seed passwords (SeedPasswords:Admin / SeedPasswords:Auditor)
+    SeedPasswords__Admin = "Admin123!";
+    SeedPasswords__Auditor = "Auditor123!";
+
+    # Frontend: target for the /api/backend rewrite in next.config.mjs
+    BACKEND_URL = "http://localhost:5062";
+  };
+
   languages = {
     # devenv.sh/languages/dotnet/
     dotnet = {
