@@ -11,7 +11,7 @@ export default defineConfig({
     "@tanstack/react-query",
     {
       name: "@hey-api/client-next",
-      runtimeConfigPath: "../api-client",
+      runtimeConfigPath: "./lib/api-client",
     },
     {
       name: "@hey-api/sdk",

@@ -205,8 +205,8 @@ export type ProductCreateDto = {
 
 export type ProductExtendedDto = {
   id?: number | string;
-  unityOfMeasure: UnityOfMeasureBasicDto;
   category: CategoryBasicDto;
+  unityOfMeasure: UnityOfMeasureBasicDto;
   name: string;
   sku: string;
   description?: null | string;

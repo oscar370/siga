@@ -15,3 +15,17 @@ updates:
     directory: "/SigaBackend"
     schedule:
       interval: "monthly"
+
+  - package-ecosystem: "nuget"
+    directory: "/SigaBackend"
+    schedule:
+      interval: "monthly"
+    groups:
+      ef-aspnet:
+        patterns:
+          - "Microsoft.EntityFrameworkCore*"
+          - "Microsoft.AspNetCore.*"
+          - "Npgsql.*"
+        update-types:
+          - "minor"
+          - "patch"

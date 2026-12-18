@@ -2,7 +2,13 @@
 
 import * as z from "zod";
 
-import type { Client, Options as Options2, TDataShape } from "./client";
+import type {
+  Client,
+  ClientMeta,
+  Options as Options2,
+  RequestResult,
+  TDataShape,
+} from "./client";
 import { client } from "./client.gen";
 import type {
   CancelPurchaseData,
@@ -220,12 +226,12 @@ export type Options<
    * You can pass arbitrary values through the `meta` object. This can be
    * used to access values that aren't defined as part of the SDK function.
    */
-  meta?: Record<string, unknown>;
+  meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
 
 export const healthCheck = <ThrowOnError extends boolean = false>(
   options?: Options<HealthCheckData, ThrowOnError>
-) =>
+): RequestResult<HealthCheckResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).get<HealthCheckResponses, unknown, ThrowOnError>({
     requestValidator: async (data) =>
       await z
@@ -241,7 +247,11 @@ export const healthCheck = <ThrowOnError extends boolean = false>(
 
 export const postApiAuthRegister = <ThrowOnError extends boolean = false>(
   options: Options<PostApiAuthRegisterData, ThrowOnError>
-) =>
+): RequestResult<
+  PostApiAuthRegisterResponses,
+  PostApiAuthRegisterErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).post<
     PostApiAuthRegisterResponses,
     PostApiAuthRegisterErrors,
@@ -265,7 +275,7 @@ export const postApiAuthRegister = <ThrowOnError extends boolean = false>(
 
 export const postApiAuthLogin = <ThrowOnError extends boolean = false>(
   options: Options<PostApiAuthLoginData, ThrowOnError>
-) =>
+): RequestResult<PostApiAuthLoginResponses, unknown, ThrowOnError> =>
   (options.client ?? client).post<
     PostApiAuthLoginResponses,
     unknown,
@@ -289,7 +299,7 @@ export const postApiAuthLogin = <ThrowOnError extends boolean = false>(
 
 export const postApiAuthRefresh = <ThrowOnError extends boolean = false>(
   options: Options<PostApiAuthRefreshData, ThrowOnError>
-) =>
+): RequestResult<PostApiAuthRefreshResponses, unknown, ThrowOnError> =>
   (options.client ?? client).post<
     PostApiAuthRefreshResponses,
     unknown,
@@ -315,7 +325,11 @@ export const mapIdentityApiApiAuthConfirmEmail = <
   ThrowOnError extends boolean = false,
 >(
   options: Options<MapIdentityApiApiAuthConfirmEmailData, ThrowOnError>
-) =>
+): RequestResult<
+  MapIdentityApiApiAuthConfirmEmailResponses,
+  unknown,
+  ThrowOnError
+> =>
   (options.client ?? client).get<
     MapIdentityApiApiAuthConfirmEmailResponses,
     unknown,
@@ -337,7 +351,11 @@ export const postApiAuthResendConfirmationEmail = <
   ThrowOnError extends boolean = false,
 >(
   options: Options<PostApiAuthResendConfirmationEmailData, ThrowOnError>
-) =>
+): RequestResult<
+  PostApiAuthResendConfirmationEmailResponses,
+  unknown,
+  ThrowOnError
+> =>
   (options.client ?? client).post<
     PostApiAuthResendConfirmationEmailResponses,
     unknown,
@@ -361,7 +379,11 @@ export const postApiAuthResendConfirmationEmail = <
 
 export const postApiAuthForgotPassword = <ThrowOnError extends boolean = false>(
   options: Options<PostApiAuthForgotPasswordData, ThrowOnError>
-) =>
+): RequestResult<
+  PostApiAuthForgotPasswordResponses,
+  PostApiAuthForgotPasswordErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).post<
     PostApiAuthForgotPasswordResponses,
     PostApiAuthForgotPasswordErrors,
@@ -385,7 +407,11 @@ export const postApiAuthForgotPassword = <ThrowOnError extends boolean = false>(
 
 export const postApiAuthResetPassword = <ThrowOnError extends boolean = false>(
   options: Options<PostApiAuthResetPasswordData, ThrowOnError>
-) =>
+): RequestResult<
+  PostApiAuthResetPasswordResponses,
+  PostApiAuthResetPasswordErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).post<
     PostApiAuthResetPasswordResponses,
     PostApiAuthResetPasswordErrors,
@@ -409,7 +435,11 @@ export const postApiAuthResetPassword = <ThrowOnError extends boolean = false>(
 
 export const postApiAuthManage2Fa = <ThrowOnError extends boolean = false>(
   options: Options<PostApiAuthManage2FaData, ThrowOnError>
-) =>
+): RequestResult<
+  PostApiAuthManage2FaResponses,
+  PostApiAuthManage2FaErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).post<
     PostApiAuthManage2FaResponses,
     PostApiAuthManage2FaErrors,
@@ -433,7 +463,11 @@ export const postApiAuthManage2Fa = <ThrowOnError extends boolean = false>(
 
 export const getApiAuthManageInfo = <ThrowOnError extends boolean = false>(
   options?: Options<GetApiAuthManageInfoData, ThrowOnError>
-) =>
+): RequestResult<
+  GetApiAuthManageInfoResponses,
+  GetApiAuthManageInfoErrors,
+  ThrowOnError
+> =>
   (options?.client ?? client).get<
     GetApiAuthManageInfoResponses,
     GetApiAuthManageInfoErrors,
@@ -453,7 +487,11 @@ export const getApiAuthManageInfo = <ThrowOnError extends boolean = false>(
 
 export const postApiAuthManageInfo = <ThrowOnError extends boolean = false>(
   options: Options<PostApiAuthManageInfoData, ThrowOnError>
-) =>
+): RequestResult<
+  PostApiAuthManageInfoResponses,
+  PostApiAuthManageInfoErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).post<
     PostApiAuthManageInfoResponses,
     PostApiAuthManageInfoErrors,
@@ -477,7 +515,7 @@ export const postApiAuthManageInfo = <ThrowOnError extends boolean = false>(
 
 export const getUser = <ThrowOnError extends boolean = false>(
   options?: Options<GetUserData, ThrowOnError>
-) =>
+): RequestResult<GetUserResponses, GetUserErrors, ThrowOnError> =>
   (options?.client ?? client).get<
     GetUserResponses,
     GetUserErrors,
@@ -497,7 +535,7 @@ export const getUser = <ThrowOnError extends boolean = false>(
 
 export const getProducts = <ThrowOnError extends boolean = false>(
   options: Options<GetProductsData, ThrowOnError>
-) =>
+): RequestResult<GetProductsResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<GetProductsResponses, unknown, ThrowOnError>({
     requestValidator: async (data) =>
       await z
@@ -513,7 +551,7 @@ export const getProducts = <ThrowOnError extends boolean = false>(
 
 export const createProduct = <ThrowOnError extends boolean = false>(
   options: Options<CreateProductData, ThrowOnError>
-) =>
+): RequestResult<CreateProductResponses, CreateProductErrors, ThrowOnError> =>
   (options.client ?? client).post<
     CreateProductResponses,
     CreateProductErrors,
@@ -537,7 +575,7 @@ export const createProduct = <ThrowOnError extends boolean = false>(
 
 export const deleteProduct = <ThrowOnError extends boolean = false>(
   options: Options<DeleteProductData, ThrowOnError>
-) =>
+): RequestResult<DeleteProductResponses, DeleteProductErrors, ThrowOnError> =>
   (options.client ?? client).delete<
     DeleteProductResponses,
     DeleteProductErrors,
@@ -557,7 +595,7 @@ export const deleteProduct = <ThrowOnError extends boolean = false>(
 
 export const getProductById = <ThrowOnError extends boolean = false>(
   options: Options<GetProductByIdData, ThrowOnError>
-) =>
+): RequestResult<GetProductByIdResponses, GetProductByIdErrors, ThrowOnError> =>
   (options.client ?? client).get<
     GetProductByIdResponses,
     GetProductByIdErrors,
@@ -577,7 +615,7 @@ export const getProductById = <ThrowOnError extends boolean = false>(
 
 export const updateProduct = <ThrowOnError extends boolean = false>(
   options: Options<UpdateProductData, ThrowOnError>
-) =>
+): RequestResult<UpdateProductResponses, UpdateProductErrors, ThrowOnError> =>
   (options.client ?? client).put<
     UpdateProductResponses,
     UpdateProductErrors,
@@ -601,7 +639,7 @@ export const updateProduct = <ThrowOnError extends boolean = false>(
 
 export const getLotsByProduct = <ThrowOnError extends boolean = false>(
   options: Options<GetLotsByProductData, ThrowOnError>
-) =>
+): RequestResult<GetLotsByProductResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
     GetLotsByProductResponses,
     unknown,
@@ -621,7 +659,7 @@ export const getLotsByProduct = <ThrowOnError extends boolean = false>(
 
 export const getProductsLookup = <ThrowOnError extends boolean = false>(
   options?: Options<GetProductsLookupData, ThrowOnError>
-) =>
+): RequestResult<GetProductsLookupResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).get<
     GetProductsLookupResponses,
     unknown,
@@ -641,7 +679,7 @@ export const getProductsLookup = <ThrowOnError extends boolean = false>(
 
 export const getCategories = <ThrowOnError extends boolean = false>(
   options: Options<GetCategoriesData, ThrowOnError>
-) =>
+): RequestResult<GetCategoriesResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<GetCategoriesResponses, unknown, ThrowOnError>(
     {
       requestValidator: async (data) =>
@@ -659,7 +697,7 @@ export const getCategories = <ThrowOnError extends boolean = false>(
 
 export const createCategory = <ThrowOnError extends boolean = false>(
   options: Options<CreateCategoryData, ThrowOnError>
-) =>
+): RequestResult<CreateCategoryResponses, CreateCategoryErrors, ThrowOnError> =>
   (options.client ?? client).post<
     CreateCategoryResponses,
     CreateCategoryErrors,
@@ -683,7 +721,7 @@ export const createCategory = <ThrowOnError extends boolean = false>(
 
 export const deleteCategory = <ThrowOnError extends boolean = false>(
   options: Options<DeleteCategoryData, ThrowOnError>
-) =>
+): RequestResult<DeleteCategoryResponses, DeleteCategoryErrors, ThrowOnError> =>
   (options.client ?? client).delete<
     DeleteCategoryResponses,
     DeleteCategoryErrors,
@@ -703,7 +741,11 @@ export const deleteCategory = <ThrowOnError extends boolean = false>(
 
 export const getCategoryById = <ThrowOnError extends boolean = false>(
   options: Options<GetCategoryByIdData, ThrowOnError>
-) =>
+): RequestResult<
+  GetCategoryByIdResponses,
+  GetCategoryByIdErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).get<
     GetCategoryByIdResponses,
     GetCategoryByIdErrors,
@@ -723,7 +765,7 @@ export const getCategoryById = <ThrowOnError extends boolean = false>(
 
 export const updateCategory = <ThrowOnError extends boolean = false>(
   options: Options<UpdateCategoryData, ThrowOnError>
-) =>
+): RequestResult<UpdateCategoryResponses, UpdateCategoryErrors, ThrowOnError> =>
   (options.client ?? client).put<
     UpdateCategoryResponses,
     UpdateCategoryErrors,
@@ -747,7 +789,7 @@ export const updateCategory = <ThrowOnError extends boolean = false>(
 
 export const getProductsByCategory = <ThrowOnError extends boolean = false>(
   options: Options<GetProductsByCategoryData, ThrowOnError>
-) =>
+): RequestResult<GetProductsByCategoryResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
     GetProductsByCategoryResponses,
     unknown,
@@ -767,7 +809,7 @@ export const getProductsByCategory = <ThrowOnError extends boolean = false>(
 
 export const getCategoriesLookup = <ThrowOnError extends boolean = false>(
   options?: Options<GetCategoriesLookupData, ThrowOnError>
-) =>
+): RequestResult<GetCategoriesLookupResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).get<
     GetCategoriesLookupResponses,
     unknown,
@@ -787,7 +829,7 @@ export const getCategoriesLookup = <ThrowOnError extends boolean = false>(
 
 export const getSuppliers = <ThrowOnError extends boolean = false>(
   options: Options<GetSuppliersData, ThrowOnError>
-) =>
+): RequestResult<GetSuppliersResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<GetSuppliersResponses, unknown, ThrowOnError>({
     requestValidator: async (data) =>
       await z
@@ -803,7 +845,7 @@ export const getSuppliers = <ThrowOnError extends boolean = false>(
 
 export const createSupplier = <ThrowOnError extends boolean = false>(
   options: Options<CreateSupplierData, ThrowOnError>
-) =>
+): RequestResult<CreateSupplierResponses, CreateSupplierErrors, ThrowOnError> =>
   (options.client ?? client).post<
     CreateSupplierResponses,
     CreateSupplierErrors,
@@ -827,7 +869,7 @@ export const createSupplier = <ThrowOnError extends boolean = false>(
 
 export const deleteSupplier = <ThrowOnError extends boolean = false>(
   options: Options<DeleteSupplierData, ThrowOnError>
-) =>
+): RequestResult<DeleteSupplierResponses, DeleteSupplierErrors, ThrowOnError> =>
   (options.client ?? client).delete<
     DeleteSupplierResponses,
     DeleteSupplierErrors,
@@ -847,7 +889,11 @@ export const deleteSupplier = <ThrowOnError extends boolean = false>(
 
 export const getSupplierById = <ThrowOnError extends boolean = false>(
   options: Options<GetSupplierByIdData, ThrowOnError>
-) =>
+): RequestResult<
+  GetSupplierByIdResponses,
+  GetSupplierByIdErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).get<
     GetSupplierByIdResponses,
     GetSupplierByIdErrors,
@@ -867,7 +913,7 @@ export const getSupplierById = <ThrowOnError extends boolean = false>(
 
 export const updateSupplier = <ThrowOnError extends boolean = false>(
   options: Options<UpdateSupplierData, ThrowOnError>
-) =>
+): RequestResult<UpdateSupplierResponses, UpdateSupplierErrors, ThrowOnError> =>
   (options.client ?? client).put<
     UpdateSupplierResponses,
     UpdateSupplierErrors,
@@ -891,7 +937,7 @@ export const updateSupplier = <ThrowOnError extends boolean = false>(
 
 export const getPurchasesBySupplier = <ThrowOnError extends boolean = false>(
   options: Options<GetPurchasesBySupplierData, ThrowOnError>
-) =>
+): RequestResult<GetPurchasesBySupplierResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
     GetPurchasesBySupplierResponses,
     unknown,
@@ -911,7 +957,7 @@ export const getPurchasesBySupplier = <ThrowOnError extends boolean = false>(
 
 export const getSuppliersLookup = <ThrowOnError extends boolean = false>(
   options?: Options<GetSuppliersLookupData, ThrowOnError>
-) =>
+): RequestResult<GetSuppliersLookupResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).get<
     GetSuppliersLookupResponses,
     unknown,
@@ -931,7 +977,7 @@ export const getSuppliersLookup = <ThrowOnError extends boolean = false>(
 
 export const getUnitsOfMeasure = <ThrowOnError extends boolean = false>(
   options: Options<GetUnitsOfMeasureData, ThrowOnError>
-) =>
+): RequestResult<GetUnitsOfMeasureResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
     GetUnitsOfMeasureResponses,
     unknown,
@@ -951,7 +997,11 @@ export const getUnitsOfMeasure = <ThrowOnError extends boolean = false>(
 
 export const createUnityOfMeasure = <ThrowOnError extends boolean = false>(
   options: Options<CreateUnityOfMeasureData, ThrowOnError>
-) =>
+): RequestResult<
+  CreateUnityOfMeasureResponses,
+  CreateUnityOfMeasureErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).post<
     CreateUnityOfMeasureResponses,
     CreateUnityOfMeasureErrors,
@@ -975,7 +1025,11 @@ export const createUnityOfMeasure = <ThrowOnError extends boolean = false>(
 
 export const deleteUnityOfMeasure = <ThrowOnError extends boolean = false>(
   options: Options<DeleteUnityOfMeasureData, ThrowOnError>
-) =>
+): RequestResult<
+  DeleteUnityOfMeasureResponses,
+  DeleteUnityOfMeasureErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).delete<
     DeleteUnityOfMeasureResponses,
     DeleteUnityOfMeasureErrors,
@@ -995,7 +1049,11 @@ export const deleteUnityOfMeasure = <ThrowOnError extends boolean = false>(
 
 export const getUnityOfMeasureById = <ThrowOnError extends boolean = false>(
   options: Options<GetUnityOfMeasureByIdData, ThrowOnError>
-) =>
+): RequestResult<
+  GetUnityOfMeasureByIdResponses,
+  GetUnityOfMeasureByIdErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).get<
     GetUnityOfMeasureByIdResponses,
     GetUnityOfMeasureByIdErrors,
@@ -1015,7 +1073,11 @@ export const getUnityOfMeasureById = <ThrowOnError extends boolean = false>(
 
 export const updateUnityOfMeasure = <ThrowOnError extends boolean = false>(
   options: Options<UpdateUnityOfMeasureData, ThrowOnError>
-) =>
+): RequestResult<
+  UpdateUnityOfMeasureResponses,
+  UpdateUnityOfMeasureErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).put<
     UpdateUnityOfMeasureResponses,
     UpdateUnityOfMeasureErrors,
@@ -1041,7 +1103,7 @@ export const getProductsByUnityOfMeasure = <
   ThrowOnError extends boolean = false,
 >(
   options: Options<GetProductsByUnityOfMeasureData, ThrowOnError>
-) =>
+): RequestResult<GetProductsByUnityOfMeasureResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
     GetProductsByUnityOfMeasureResponses,
     unknown,
@@ -1061,7 +1123,7 @@ export const getProductsByUnityOfMeasure = <
 
 export const getUnitsOfMeasureLookup = <ThrowOnError extends boolean = false>(
   options?: Options<GetUnitsOfMeasureLookupData, ThrowOnError>
-) =>
+): RequestResult<GetUnitsOfMeasureLookupResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).get<
     GetUnitsOfMeasureLookupResponses,
     unknown,
@@ -1081,7 +1143,7 @@ export const getUnitsOfMeasureLookup = <ThrowOnError extends boolean = false>(
 
 export const getPurchases = <ThrowOnError extends boolean = false>(
   options: Options<GetPurchasesData, ThrowOnError>
-) =>
+): RequestResult<GetPurchasesResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<GetPurchasesResponses, unknown, ThrowOnError>({
     requestValidator: async (data) =>
       await z
@@ -1097,7 +1159,7 @@ export const getPurchases = <ThrowOnError extends boolean = false>(
 
 export const createPurchase = <ThrowOnError extends boolean = false>(
   options: Options<CreatePurchaseData, ThrowOnError>
-) =>
+): RequestResult<CreatePurchaseResponses, CreatePurchaseErrors, ThrowOnError> =>
   (options.client ?? client).post<
     CreatePurchaseResponses,
     CreatePurchaseErrors,
@@ -1121,7 +1183,7 @@ export const createPurchase = <ThrowOnError extends boolean = false>(
 
 export const cancelPurchase = <ThrowOnError extends boolean = false>(
   options: Options<CancelPurchaseData, ThrowOnError>
-) =>
+): RequestResult<CancelPurchaseResponses, CancelPurchaseErrors, ThrowOnError> =>
   (options.client ?? client).delete<
     CancelPurchaseResponses,
     CancelPurchaseErrors,
@@ -1141,7 +1203,11 @@ export const cancelPurchase = <ThrowOnError extends boolean = false>(
 
 export const getPurchaseById = <ThrowOnError extends boolean = false>(
   options: Options<GetPurchaseByIdData, ThrowOnError>
-) =>
+): RequestResult<
+  GetPurchaseByIdResponses,
+  GetPurchaseByIdErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).get<
     GetPurchaseByIdResponses,
     GetPurchaseByIdErrors,
@@ -1161,7 +1227,7 @@ export const getPurchaseById = <ThrowOnError extends boolean = false>(
 
 export const getLotsByPurchase = <ThrowOnError extends boolean = false>(
   options: Options<GetLotsByPurchaseData, ThrowOnError>
-) =>
+): RequestResult<GetLotsByPurchaseResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
     GetLotsByPurchaseResponses,
     unknown,
@@ -1181,7 +1247,7 @@ export const getLotsByPurchase = <ThrowOnError extends boolean = false>(
 
 export const getLots = <ThrowOnError extends boolean = false>(
   options: Options<GetLotsData, ThrowOnError>
-) =>
+): RequestResult<GetLotsResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<GetLotsResponses, unknown, ThrowOnError>({
     requestValidator: async (data) =>
       await z
@@ -1197,7 +1263,7 @@ export const getLots = <ThrowOnError extends boolean = false>(
 
 export const getLotById = <ThrowOnError extends boolean = false>(
   options: Options<GetLotByIdData, ThrowOnError>
-) =>
+): RequestResult<GetLotByIdResponses, GetLotByIdErrors, ThrowOnError> =>
   (options.client ?? client).get<
     GetLotByIdResponses,
     GetLotByIdErrors,
@@ -1217,7 +1283,7 @@ export const getLotById = <ThrowOnError extends boolean = false>(
 
 export const getSales = <ThrowOnError extends boolean = false>(
   options: Options<GetSalesData, ThrowOnError>
-) =>
+): RequestResult<GetSalesResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<GetSalesResponses, unknown, ThrowOnError>({
     requestValidator: async (data) =>
       await z
@@ -1233,7 +1299,7 @@ export const getSales = <ThrowOnError extends boolean = false>(
 
 export const createSale = <ThrowOnError extends boolean = false>(
   options: Options<CreateSaleData, ThrowOnError>
-) =>
+): RequestResult<CreateSaleResponses, CreateSaleErrors, ThrowOnError> =>
   (options.client ?? client).post<
     CreateSaleResponses,
     CreateSaleErrors,
@@ -1257,7 +1323,7 @@ export const createSale = <ThrowOnError extends boolean = false>(
 
 export const cancelSale = <ThrowOnError extends boolean = false>(
   options: Options<CancelSaleData, ThrowOnError>
-) =>
+): RequestResult<CancelSaleResponses, CancelSaleErrors, ThrowOnError> =>
   (options.client ?? client).delete<
     CancelSaleResponses,
     CancelSaleErrors,
@@ -1277,7 +1343,7 @@ export const cancelSale = <ThrowOnError extends boolean = false>(
 
 export const getSaleById = <ThrowOnError extends boolean = false>(
   options: Options<GetSaleByIdData, ThrowOnError>
-) =>
+): RequestResult<GetSaleByIdResponses, GetSaleByIdErrors, ThrowOnError> =>
   (options.client ?? client).get<
     GetSaleByIdResponses,
     GetSaleByIdErrors,
@@ -1297,7 +1363,7 @@ export const getSaleById = <ThrowOnError extends boolean = false>(
 
 export const getSaleDetailsBySale = <ThrowOnError extends boolean = false>(
   options: Options<GetSaleDetailsBySaleData, ThrowOnError>
-) =>
+): RequestResult<GetSaleDetailsBySaleResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
     GetSaleDetailsBySaleResponses,
     unknown,
@@ -1317,7 +1383,7 @@ export const getSaleDetailsBySale = <ThrowOnError extends boolean = false>(
 
 export const getFinancialSummary = <ThrowOnError extends boolean = false>(
   options: Options<GetFinancialSummaryData, ThrowOnError>
-) =>
+): RequestResult<GetFinancialSummaryResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
     GetFinancialSummaryResponses,
     unknown,
@@ -1337,7 +1403,7 @@ export const getFinancialSummary = <ThrowOnError extends boolean = false>(
 
 export const getRecentTransactions = <ThrowOnError extends boolean = false>(
   options?: Options<GetRecentTransactionsData, ThrowOnError>
-) =>
+): RequestResult<GetRecentTransactionsResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).get<
     GetRecentTransactionsResponses,
     unknown,
