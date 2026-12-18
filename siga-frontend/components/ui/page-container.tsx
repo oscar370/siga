@@ -2,22 +2,28 @@
 
 import { ChevronLeft } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Button } from "./button";
 import { SidebarTrigger } from "./sidebar";
 
-let internalHistoryCount = 0;
+let entryPathname: string | null = null;
+
+function subscribe() {
+  return () => {};
+}
 
 export function useCanGoBack() {
   const pathname = usePathname();
-  const [canGoBack, setCanGoBack] = useState(false);
 
   useEffect(() => {
-    internalHistoryCount++;
-    setCanGoBack(internalHistoryCount > 1);
+    entryPathname ??= pathname;
   }, [pathname]);
 
-  return canGoBack;
+  return useSyncExternalStore(
+    subscribe,
+    () => entryPathname !== null && entryPathname !== pathname,
+    () => false
+  );
 }
 
 export function useIsSubPage(depth: number) {
