@@ -12,6 +12,8 @@ SGI needs data integrity, speed, and easy deployment for small businesses. SQL d
 
 We will use PostgreSQL because I know it, it doesn't require buying a license, and it can be deployed on a small VPS.
 
+SQL Server it was discarted because require buying a license.
+
 ## Consequences
 
 - Positve: it doesn't require acquiring extra licenses.
